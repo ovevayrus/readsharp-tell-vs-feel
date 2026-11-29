@@ -69,7 +69,13 @@ How it works: when the result renders, the page calls `getExperimentFlag`, which
 
 To see both versions without touching the live experiment, use the Development preview: https://flagsmith-dev-preview.readfast-site.pages.dev/reading-speed-test
 
+Flagsmith parts used: a multivariate flag whose string value (`tell` or `feel`) is the remote config the page reads; Experimentation with three metrics on the managed warehouse and Bayesian results; the JavaScript SDK (transient identities, `getExperimentFlag`, `trackEvent`, `flushEvents`); the Node SDK for validation traffic and rollout checks; CLI v2 and the Admin API for setup as code and for ending an experiment with a rollout decision. All on Flagsmith Cloud.
+
 ### 7. Which parts of Flagsmith did you use?
+
+**The real form shows checkboxes here (seen Sun 29 Nov, 02:40 EST).** Tick: Feature flags, Experimentation (A/B tests), Remote config (the page reads the flag's string value, `tell` or `feel`), Flagsmith CLI, Flagsmith API, Flagsmith Cloud. Leave unticked: Segments (the project creates and targets none; Flagsmith's experiment uses an internal rollout segment of its own), Flagsmith MCP server (used once, before the build, only to list organisations; nothing in the project uses it), Self-hosted Flagsmith.
+
+Since this field has no text box, the paragraph "Flagsmith parts used" at the end of answer 6 carries the detail. The text below is kept for reference.
 
 Flagsmith runs the whole loop. Take it out and there's no assignment, no exposure, no conversion data, no result and no rollout.
 
@@ -247,7 +253,7 @@ Plan section 8, item by item, with the evidence. Re-run the starred checks right
 | 4 | GitHub repository | https://github.com/ovevayrus/readsharp-tell-vs-feel |
 | 5 | Live demo | https://readsharp.app/reading-speed-test |
 | 6 | What did you build | "Final answers to paste", 6 |
-| 7 | Which parts of Flagsmith | "Final answers to paste", 7 |
+| 7 | Which parts of Flagsmith | checkboxes: Feature flags, Experimentation, Remote config, Flagsmith CLI, Flagsmith API, Flagsmith Cloud |
 | 8 | Walk us through your experiment | "Final answers to paste", 8 |
 | 9 | Screenshots (up to 3) | 1. docs/results/flagsmith-1512-results-as-of-2026-11-29T0406Z.png 2. docs/aa/flagsmith-965-aa-check.png 3. docs/effect/flagsmith-1514-completed.png |
 | 14 | Liked / would improve | "Final answers to paste", 14 |
