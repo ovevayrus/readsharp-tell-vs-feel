@@ -25,6 +25,143 @@ Deadline: Sun 29 Nov 2026, 09:30 EST (8:00 PM IST). Our target: Sun 08:00 EST. S
 
 The form counts 7 required answers: fields 1, 2, 3, 4, 6, 7 and 14.
 
+## Final answers to paste (Sun 29 Nov 2026, 02:30 EST)
+
+Written by Claude from the repo's own records (Codex was out of usage). Every number is checked against README.md, EXPERIMENT.md, docs/RUNBOOK.md, docs/results/analysis.md and docs/proof/. If a form box has a character limit, cut from the end of a section, never the numbers in "What the results showed". Drafts A to D further down are the earlier versions.
+
+### 1. Project title
+
+Tell vs Feel: a pre-registered Flagsmith A/B test on a real paid app
+
+### 2. Which tracks are you entering?
+
+Track 1: Test Something Real (only this track)
+
+### 3. Demo video
+
+[YouTube link, unlisted, 2:54. Paste it after the upload.]
+
+### 4. GitHub repository
+
+https://github.com/ovevayrus/readsharp-tell-vs-feel
+
+### 5. Live demo or deployment
+
+https://readsharp.app/reading-speed-test
+
+### 6. What did you build, and what problem does it solve?
+
+ReadSharp is my speed reader for Windows. It's paid (US$2.99 a month) and has no free trial, so its free reading speed test is where a curious visitor decides whether the app is for them. Until now the result ended with a number: your practice pace. I wanted to know whether telling people that number sells the app as well as letting them feel it.
+
+So I ran a real, pre-registered A/B test on the live page, with Flagsmith deciding who sees what:
+- **tell** (control): the result and the practice-pace sentence, as before.
+- **feel** (variant): the same, plus a small reader that plays the rest of the passage the visitor just read, one word at a time, at their own practice pace. They try the product on their own text before deciding.
+
+The primary metric is clicks on Get ReadSharp, a button identical in both versions. The guardrail is successful shares of the result, so feel can't win by annoying people.
+
+Who would use it: product teams that want to test a change on real users without fooling themselves or breaking a privacy promise. The public MIT repo is a reusable kit:
+- **Setup as code.** One idempotent script creates the flag, metrics and experiment through the Flagsmith CLI. It refuses to launch in Production unless the pre-registration commit is already pushed.
+- **A privacy-gated browser module.** Nothing is sent before the visitor presses Start and nothing is stored in the browser. Global Privacy Control, `?optout`, and European or UTC time zones are excluded.
+- **Validation before launch.** Scripted A/A and planted-effect runs, an end-to-end suite whose session counts matched Flagsmith's exposure counts exactly, and a launch canary seen end to end.
+- **An analysis script.** It reads Flagsmith's results and applies the registered decision rule, validity gates first. 198 automated tests cover the code.
+
+How it works: when the result renders, the page calls `getExperimentFlag`, which assigns the version and records the exposure, then flushes at once. Clicks go out with `trackEvent` under the same random per-view ID. Flagsmith computes the Bayesian results, and ending the experiment with a rollout decision ships the winner through the same flag, with no redeploy.
+
+To see both versions without touching the live experiment, use the Development preview: https://flagsmith-dev-preview.readfast-site.pages.dev/reading-speed-test
+
+### 7. Which parts of Flagsmith did you use?
+
+Flagsmith runs the whole loop. Take it out and there's no assignment, no exposure, no conversion data, no result and no rollout.
+
+**Feature flags**
+- One multivariate flag, `speed_test_next_step`, with control value `tell` and variation `feel` (weight 0 outside the experiment), in a Development and a Production environment.
+- Two validation flags in Development, `aa_check` and `effect_check`.
+
+**Experimentation**
+- Production experiment "Tell vs Feel" (1512): 100% of eligible result views, split 50/50, created and started back to back after the pre-registration push.
+- Three metrics on the managed warehouse: `get_readsharp` (primary, should increase), `result_shared` (guardrail, should not decrease) and `installer_download` (informational).
+- Results: chance to be best, 95% credible intervals, exposures and rates per arm. I read them in the dashboard and through the results API with my own analysis script.
+- Ending an experiment with a rollout decision. In Development I ended the planted-effect experiment with `b` as the winner, and the flag then served `b` to 20 of 20 fresh identities with no redeploy.
+
+**JavaScript SDK (browser)**
+- `identify()` with a transient identity: a random ID per result view, held in memory, which Flagsmith doesn't store.
+- `getExperimentFlag()` at the moment the result renders, which assigns the arm and records the `$flag_exposure`.
+- `trackEvent()` for the three metric events, sent only after an exposure, then `flushEvents()` at once. A keepalive fetch covers clicks that leave the page.
+- An in-memory storage adapter and `cacheFlags: false`, so nothing touches localStorage.
+
+**Node SDK**
+- Scripted A/A and planted-effect traffic, 1,000 identities per run.
+- A check of which value a flag serves to fresh identities (remote evaluation), used to prove the rollout.
+
+**CLI v2 and the Admin API**
+- `setup-flagsmith.mjs` drives `flagsmith init`, `feature` and `api` to create the flags, variations, metrics and experiments idempotently: a second run creates nothing.
+- `complete-experiment.mjs` ends a Development experiment with a rollout decision and reads it back.
+- Warehouse status, experiment status and the single final results refresh, for monitoring and the snapshot.
+
+### 8. [Track 1] Walk us through your experiment
+
+**Hypothesis.** ReadSharp has no free trial, so the speed-test result is the moment a visitor decides. Letting them feel their practice pace will get more of them to click Get ReadSharp than telling them the number, without lowering successful shares. Feel means continuing the passage they just read, in the real reader.
+
+**Versions behind one flag.** `speed_test_next_step`:
+- `tell` (control) shows the result and the practice-pace sentence.
+- `feel` adds a mini reader that plays the ~50-word continuation of the passage at the visitor's practice pace. It ends with "That was N words per minute, X% faster than you just read".
+
+The split is 50/50 over 100% of eligible result views. The unit is one result page view, identified by a random UUID held in memory.
+
+**Metrics and events, from real clicks.**
+- Exposure: `getExperimentFlag` at the moment the result renders, flushed at once.
+- Primary: `get_readsharp`, a click on a button identical in both arms.
+- Guardrail: `result_shared`, successful shares or copies only.
+- Informational: `installer_download`.
+
+Events are sent only after an exposure, under the same ID.
+
+**Decided before any data.**
+- **Pre-registration.** EXPERIMENT.md was pushed as REGISTERED at 22:08:43 UTC on 27 Nov, and the Production experiment was created 3 minutes later. The hypothesis, metrics, guardrail and decision rule were fixed before a single visitor.
+- **Validity gates first.** No sample ratio mismatch; at least 50 exposures and 5 conversions per arm; wiring checks pass; launch canary seen.
+- **Then the decision.** Ship `feel` only if P(feel beats tell) ≥ 95% and the guardrail isn't harmed. Keep `tell` if P ≤ 5%. Otherwise keep running and report the interval first.
+- **Power, stated up front.** At about 300 per arm, an observed +4.3 points is needed to reach 95%, so only large effects are detectable.
+- **One registered snapshot.** Sat 23:00 EST plus the measured ingestion lag, with one results refresh.
+
+**Wiring checked before it counted.**
+- **A/A run in Development** (1,000 scripted visitors): 52/500 against 45/500. The interval runs from −5.1 to +2.3 points and crosses zero, so the rule says keep running. Flagsmith's own banner called "Control is the winner" at 79% on these identical arms. The registered rule reads the interval and needs 95%, so it doesn't fall for that.
+- **Planted +5-point run:** 43/498 against 78/502. The interval runs from +2.9 to +10.9, P is 99.96% and the guardrail held, so the rule says ship. Ending the experiment with `b` moved 20 of 20 fresh identities to `b` with no redeploy.
+- **End-to-end suite on the Development preview:** 17 control and 12 feel sessions with 13 and 10 clicks. Flagsmith's counts grew by exactly those numbers.
+- **Launch canary in Production:** seen end to end, with a 6-minute ingestion lag.
+
+**What the results showed.**
+- **Sample.** At the registered snapshot (Sat 28 Nov, 23:06 EST), only 9 eligible result views had reached Flagsmith: `tell` 3 with 1 click, `feel` 6 with 1 click (that click is my own launch check).
+- **Decision.** The sample gate fails, so the rule stops at its first step: no decision, keep running. Nothing in Flagsmith or on the site was changed.
+- **For the record only.** The 95% interval for feel minus tell runs from −63.3 to +32.5 points, and P(feel beats tell) is 0.28. Flagsmith itself shows "Collecting data", with no probability.
+- **Guardrail.** No shares in either arm, so it's inconclusive.
+- **Still needed.** Passing the gate alone takes 47 more visitors in `tell` and 44 in `feel`.
+- **Why so few.** The LinkedIn post reached 364 members (687 impressions), but this was a holiday weekend and the privacy rules exclude some visitors.
+
+**What I learned.** The pipeline works and is honest by construction: it finds and ships a planted effect, it doesn't call identical arms a winner, and on thin live traffic it says "not enough data" instead of telling a story. The constraint is traffic, not tooling. The experiment keeps running at 100%. Once each arm passes the gates, the same script and rule decide, and the same flag ships the result.
+
+### 9. Screenshots (up to 3)
+
+1. `docs/results/flagsmith-1512-results-as-of-2026-11-29T0406Z.png`: the live Production experiment at the registered snapshot (9 enrolled, collecting data).
+2. `docs/aa/flagsmith-965-aa-check.png`: the A/A check on identical arms.
+3. `docs/effect/flagsmith-1514-completed.png`: the planted-effect run, completed with `b` rolled out to everyone.
+
+### 14. What did you like about Flagsmith, and what would you improve?
+
+**What I liked**
+- **Everything is scriptable.** The CLI and the API covered every step, so my whole setup is one script that a second run leaves unchanged. That made the launch repeatable and reviewable.
+- **One flag from test to rollout.** Ending an experiment with a rollout decision means the flag that ran the test also ships the winner. I watched 20 of 20 fresh identities move to `b` the moment the experiment ended.
+- **Transient identities.** They fit a privacy-first test: a random ID per view, nothing stored. Results in Development showed up within minutes.
+- **Good defaults.** Bayesian results with a credible interval are the right default for product teams.
+
+**What I'd improve**
+1. **A created experiment serves the split before it starts.** It does so without recording exposures. Our Production experiment had a 26-second gap between create and start, and visitors in that window are missing from the results. Either don't serve until start, or offer create-and-start as one call.
+2. **The sample-ratio check came back null.** `srm_p_value` was null even at 1,000 identities in Development, so I added my own chi-square check.
+3. **The winner banner fired on noise.** On two identical arms, the dashboard said "Control is the winner" at 79% and suggested rolling it out. The docs say the banner appears at 95%. A banner on noise invites exactly the wrong decision.
+4. **Privacy-first setup is undocumented.** The browser SDK uses localStorage by default and flushes events every 10 seconds. A privacy-first site needs an in-memory adapter and an immediate flush, and documented settings for that case would save a day.
+5. **Results are aggregate only.** A single launch check (our canary) can't be looked up by identity. A per-identity event lookup would make launch checks easy.
+6. **The CLI can leak the environment key.** It prints the request path, which contains the key, when a call fails (for example a 429 on an early refresh). I had to wrap it to redact the key.
+7. **Retention isn't stated.** There's no stated retention period for transient identities and experiment events, and a privacy notice needs that number.
+
 ## Draft A: What did you build, and what problem does it solve?
 
 ReadSharp is a paid speed reader for Windows with no free trial. Its free reading speed test is where a curious visitor decides whether the app is for them, and before this test the result only told them a practice pace as a number. I ran a real, pre-registered A/B test on that page with Flagsmith. In `tell` (control) the visitor gets the number. In `feel` they also read the rest of the passage they just finished, one word at a time, at that pace. The question is whether feeling the pace gets more people to click Get ReadSharp, without fewer of them sharing their result.
@@ -104,13 +241,13 @@ Plan section 8, item by item, with the evidence. Re-run the starred checks right
 
 | # | Field | Final value |
 |---|---|---|
-| 1 | Project title | Tell vs Feel: a Flagsmith A/B test on a reading speed test |
+| 1 | Project title | Tell vs Feel: a pre-registered Flagsmith A/B test on a real paid app |
 | 2 | Tracks | Track 1: Test Something Real |
 | 3 | Demo video | [owner's YouTube or Loom link, under 3:00, public or unlisted] |
 | 4 | GitHub repository | https://github.com/ovevayrus/readsharp-tell-vs-feel |
 | 5 | Live demo | https://readsharp.app/reading-speed-test |
-| 6 | What did you build | Draft A above |
-| 7 | Which parts of Flagsmith | Draft B above |
-| 8 | Walk us through your experiment | Draft C above, results included |
+| 6 | What did you build | "Final answers to paste", 6 |
+| 7 | Which parts of Flagsmith | "Final answers to paste", 7 |
+| 8 | Walk us through your experiment | "Final answers to paste", 8 |
 | 9 | Screenshots (up to 3) | 1. docs/results/flagsmith-1512-results-as-of-2026-11-29T0406Z.png 2. docs/aa/flagsmith-965-aa-check.png 3. docs/effect/flagsmith-1514-completed.png |
-| 14 | Liked / would improve | Draft D above |
+| 14 | Liked / would improve | "Final answers to paste", 14 |
