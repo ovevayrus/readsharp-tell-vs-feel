@@ -1,0 +1,176 @@
+1
+00:00:00,450 --> 00:00:03,071
+Same result, two next steps.
+
+2
+00:00:03,347 --> 00:00:05,771
+One tells readers their practice pace.
+
+3
+00:00:06,134 --> 00:00:10,164
+The other lets them feel it,
+on the passage they just read.
+
+4
+00:00:10,469 --> 00:00:16,383
+That matters because ReadSharp is a
+paid speed reader with no free trial,
+
+5
+00:00:16,752 --> 00:00:19,620
+so this test is where visitors decide.
+
+6
+00:00:19,990 --> 00:00:24,688
+I shared it on LinkedIn, and you
+can see the post's reach right here.
+
+7
+00:00:25,043 --> 00:00:30,052
+From there, Flagsmith split
+every eligible visitor 50/50.
+
+8
+00:00:30,424 --> 00:00:35,360
+Before launch, I pushed the
+hypothesis, the metric, the guardrail
+
+9
+00:00:35,489 --> 00:00:40,509
+and the decision rule to GitHub,
+minutes before I created the experiment.
+
+10
+00:00:40,767 --> 00:00:43,185
+So where does Flagsmith fit in?
+
+11
+00:00:43,546 --> 00:00:48,316
+It assigns each visitor, records
+what they saw and clicked,
+
+12
+00:00:48,517 --> 00:00:50,139
+and works out the results.
+
+13
+00:00:50,344 --> 00:00:56,309
+One flag, two values: tell is
+the control, feel is the variant.
+
+14
+00:00:56,581 --> 00:01:02,955
+At render, the page calls
+getExperimentFlag, then flushEvents.
+
+15
+00:01:03,275 --> 00:01:05,786
+Here's the ID on the exposure event,
+
+16
+00:01:06,153 --> 00:01:11,222
+and here's the same ID on the
+click that counts, Get ReadSharp.
+
+17
+00:01:11,587 --> 00:01:15,772
+And on privacy: nothing is
+sent before you press Start,
+
+18
+00:01:15,998 --> 00:01:21,260
+nothing is stored, and with GPC
+on, nothing goes out at all.
+
+19
+00:01:21,632 --> 00:01:26,554
+On the live site, only nine results
+have reached Flagsmith so far,
+
+20
+00:01:26,736 --> 00:01:29,142
+and one of them was my own launch check.
+
+21
+00:01:29,501 --> 00:01:33,504
+The rule needs fifty per arm,
+so there's no decision yet,
+
+22
+00:01:33,673 --> 00:01:35,428
+and the test keeps running.
+
+23
+00:01:35,767 --> 00:01:40,172
+So to show a full readout, I ran two
+simulated experiments through Flagsmith,
+
+24
+00:01:40,331 --> 00:01:41,560
+a thousand scripted visitors each.
+
+25
+00:01:41,927 --> 00:01:45,312
+First, two identical arms.
+
+26
+00:01:45,511 --> 00:01:51,079
+The credible interval, where the
+true difference most likely sits,
+
+27
+00:01:51,445 --> 00:01:57,363
+runs from −5.1 to +2.3 points.
+
+28
+00:01:57,688 --> 00:02:02,845
+It crosses zero, so the rule says
+keep running. That's just noise.
+
+29
+00:02:03,194 --> 00:02:05,914
+Then I planted a real 5-point lift.
+
+30
+00:02:06,279 --> 00:02:09,905
+Now the interval is +2.9 to +10.9,
+
+31
+00:02:10,275 --> 00:02:12,771
+P is 99.96%,
+
+32
+00:02:13,030 --> 00:02:16,445
+and the guardrail held, so the rule says ship.
+
+33
+00:02:16,708 --> 00:02:18,858
+And shipping is just ending the experiment.
+
+34
+00:02:19,231 --> 00:02:20,866
+I picked b as the winner.
+
+35
+00:02:21,239 --> 00:02:26,796
+Before that, the SDK served 9 a and 11 b.
+
+36
+00:02:27,159 --> 00:02:33,722
+Right after, all 20 fresh
+identities got b, with no redeploy.
+
+37
+00:02:37,620 --> 00:02:42,454
+For a small paid app, Flagsmith
+gave me the whole loop in one place:
+
+38
+00:02:42,787 --> 00:02:44,771
+the split, the tracking,
+the results and the rollout.
+
+39
+00:02:45,042 --> 00:02:50,677
+And it's all in the repo,
+ready for anyone to reuse.

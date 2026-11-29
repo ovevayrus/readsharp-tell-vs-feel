@@ -52,6 +52,7 @@ Pauses and what they are for: 2 s after "right here" so the LinkedIn numbers can
 Made from the owner's narration (recorded 00:01 EST, read from "Read-aloud with pauses" above). Claude captured the screen and edited it. Pauses longer than 0.62 s were shortened; no words were cut or reordered. Length 2:53.8, 1920x1080, 30 fps, H.264 and AAC.
 
 - **Face:** the owner's webcam recording runs as a round bubble in the bottom-right corner (top-right over the chart and the rollout panel, so it covers no numbers). It has the same pause cuts as the audio, frame by frame, so the lips stay in sync. It fades out before the end card.
+- **Captions:** the narration is burned in as subtitles at the bottom centre: 39 cues, timed to the pauses in the edited voice, with numbers shown as digits. The same cues are in docs/video-captions.srt, for YouTube's subtitle upload or for reading. The shot labels moved to the top-left. The graphics keep their numbers above the subtitle area, and on-screen text is not doubled: the "flag is both" card has no subtitle.
 - **Voice (01:40 EST revision):** the recording was very muffled (2-5 kHz about 25-33 dB below the low end, roughly 10 dB under normal speech) and quiet (-31 LUFS). A corrective EQ restores 1-8 kHz to a typical speech balance, within about 2 dB per band, with a small lift at 2-3.5 kHz for clarity. The chain then de-esses, compresses gently, and sets loudness to -14 LUFS (two-pass, true peak -1.5 dBFS). There was no background noise to remove: the camera app had already gated it.
 
 What is on screen, in order:
