@@ -1,6 +1,6 @@
 # Demo video script: ReadSharp "Tell vs Feel" (Toggle Wars, Track 01)
 
-Spoken words: 372 as written, about 396 once numbers and names are said aloud (every blockquote line, which is exactly the path you read). At 150 words per minute that is about 2:38, which leaves room for pauses while you click. If the cut runs long, drop "That's just noise." and "Back in Flagsmith, the exposure count goes up." first. Target length 2:45, and the form requires under 3:00.
+Spoken words: 372 as written, about 393 once numbers and names are said aloud (every blockquote line, which is exactly the path you read). At 150 words per minute that is about 2:37, which leaves room for pauses while you click. If the cut runs long, drop "That's just noise." and "Back in Flagsmith, the exposure count goes up." first. Target length 2:45, and the form requires under 3:00.
 
 How to use this: read only the lines that start with ">". Everything else is a note to you. Bracketed text is a fill-in you supply.
 
@@ -10,7 +10,7 @@ The story: what Flagsmith did for a small paid app, the real reach of your post,
 
 | Fill-in | Where it comes from | When |
 |---|---|---|
-| [impressions], [clicks] | LinkedIn's analytics for your wave 1 post (and wave 2, if you can count it). Real numbers only, no rounding up. If you don't have one, drop that clause. | Now |
+| Reach (not spoken) | LinkedIn's analytics for your wave 1 post, on screen in the 0:22-0:35 shot. The line says "you can see the post's reach right here", so the real numbers show on screen and nothing is read out or rounded. | Filled |
 | [N] | docs/results/analysis.md after the final snapshot: tell exposures plus feel exposures, minus 1 for your own canary visit. **Final: 9 result views (tell 3, feel 6), one of them your own launch check**, so the line below says nine and names the check (snapshot as of Sat 28 Nov 23:06:19 EST). | Filled |
 
 - **Record now:** everything except the one live-test line in 1:30-2:10.
@@ -37,7 +37,7 @@ Shot: readsharp.app, then scroll to the line that says there is no free trial.
 
 Shot: your LinkedIn post, then its analytics (impressions and clicks visible).
 
-> I shared it on LinkedIn, and the post got [impressions] impressions and [clicks] clicks. From there, Flagsmith split every eligible visitor fifty-fifty.
+> I shared it on LinkedIn, and you can see the post's reach right here. From there, Flagsmith split every eligible visitor fifty-fifty.
 
 ### 0:35-0:52 EXPERIMENT.md and its GitHub timestamp
 
@@ -139,3 +139,4 @@ Do not show the Production results page, its P or its interval as a result: the 
 10. Fact fixes after review: the power line keeps "to reach 95 percent"; the live site's buttons are Start reading, Done reading and Check my answers (Show my result is the demo's); shipping feel in Production means ending the experiment with feel (gate G5), not flipping a flag; the proxy line says Flagsmith would no longer see visitors' IP addresses.
 11. Sat 28 Nov rewrite (Claude; Codex was at its usage limit), at the owner's request to lead with reach and with what Flagsmith did. Production traffic is far below the rule's gates (tell 3 / feel 6 exposures at 12:47 EST), so the Production readout section is gone. In its place: a reach segment with real LinkedIn numbers as fill-ins (0:22-0:35); an opening line in the Flagsmith segment on what Flagsmith does; the old 10 s noise-vs-planted segment expanded into a full readout of the two Development runs, called simulated in speech and on screen (1:30-2:10); one live-test line with the final count; and a closing line on Flagsmith. Dropped: "Only very large effects are detectable" and the Production P, interval and ship alternates. Timings shifted to fit. No new numbers: every figure is from EXPERIMENT.md, docs/aa/analysis.md, docs/effect/analysis.md or docs/effect/rollout.md, or is a fill-in.
 12. Sat 28 Nov, 23:50 EST rewrite of the spoken lines only (Claude; Codex was at its usage limit), at the owner's request to sound more natural and stay under 3:00. Added spoken connectors ("That matters because", "So where does Flagsmith fit in?", "And on privacy", "So to show a full readout", "And shipping is just ending the experiment"). The live-test line now comes before the simulated readout, so the story runs: live test too small, simulated readout, the rule says ship, ship with the flag. Cut for time: the spoken 22:08 UTC timestamp (the commit time stays on screen), the power line, the metric and guardrail names in the Flagsmith segment (the click on Get ReadSharp is named as the click that counts), the planted run's conversion rates (the interval and P stay), and the proxy line in the close. No new numbers.
+13. Sat 28 Nov, about 23:55 EST: the reach line no longer reads out numbers. LinkedIn's analytics weren't available to Claude (sign-in page), and numbers aren't invented, so the line points at the analytics on screen instead. No fill-ins remain.
