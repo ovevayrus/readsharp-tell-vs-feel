@@ -1,6 +1,8 @@
 # Tell vs Feel: a Flagsmith A/B test on a reading speed test
 
-This repository holds a real experiment on a real product. [ReadSharp](https://readsharp.app) is a paid speed reader for Windows, and its free reading speed test at readsharp.app/reading-speed-test is the page under test. The experiment runs on Flagsmith Experimentation, for the Toggle Wars hackathon, Track 01 (Test Something Real). It was pre-registered, it has a guardrail, and it is running now. Until the final snapshot only its counts are checked, for health; its win probability and interval have not been read.
+This repository holds a real experiment on a real product. [ReadSharp](https://readsharp.app) is a paid speed reader for Windows, and its free reading speed test at readsharp.app/reading-speed-test is the page under test. The experiment runs on Flagsmith Experimentation, for the Toggle Wars hackathon, Track 01 (Test Something Real). It was pre-registered, it has a guardrail, and it is still running.
+
+**Result at the final snapshot: no decision yet.** At Sat 28 Nov 2026 23:06 EST, the registered snapshot time, only 9 result views had reached Flagsmith: 3 in `tell` and 6 in `feel`, one of them the owner's own launch check. The rule needs at least 50 exposures and 5 Get ReadSharp clicks in each arm before it can decide anything, so it stops at its first step: no decision, keep running. Nothing in Flagsmith or on the site was changed. The full readout is under [Results](#results), and the decision is in [docs/DECISION.md](docs/DECISION.md).
 
 **Read this first: only very large effects are detectable.** The hoped-for lift is +5 points (8% to 13% of visitors clicking Get ReadSharp). With roughly 300 visitors per arm, an observed gain of +4.3 points is needed to reach 95% probability that the variant wins. Power is 80% only if the true gain is +6.4 points, and about 55% at 150 per arm. A small real effect will most likely end as "keep running". The numbers come from an exact Beta(1,1) computation at an 8% baseline ([EXPERIMENT.md](EXPERIMENT.md)).
 
@@ -151,11 +153,29 @@ Two identical arms landed 1.4 points apart, which is what noise looks like at th
 
 **Identity proof.** The Development proof gate checks that the end-to-end browser sessions, which use transient identities, show up in Flagsmith's results per arm. The suite's own tally was 17 control and 12 feel sessions, with 13 and 10 Get ReadSharp clicks. After the run the experiment's exposures grew by exactly those numbers: control +17 exposures and +13 `get_readsharp`, feel +12 and +10 ([docs/proof/before.json](docs/proof/before.json), [docs/proof/before.after.json](docs/proof/before.after.json), [docs/proof/e2e-counts.json](docs/proof/e2e-counts.json)).
 
-## Results (Phase D)
+## Results
 
-Final snapshot: first refresh at/after Sat 28 Nov 2026 23:00 EST + measured lag, by Sun 01:00 EST; filled in Phase D.
+**Why there is no decision.** The rule's validity gates must all hold first, and the sample gate failed. Each arm needs at least 50 exposures and at least 5 `get_readsharp` conversions. At the final snapshot, `tell` had 3 exposures and 1 conversion, and `feel` had 6 exposures and 1 conversion. The other gates passed: no sample ratio mismatch (Flagsmith returns no SRM value under 100 identities; our chi-square test on the exposures gives p = 0.317), the wiring checks, and the canary seen end to end.
 
-The readout will lead with the interval, then P, the guardrail, the validity gates and the decision branch. Production experiment 1512 started at 22:12:27Z on 27 Nov 2026. Until the snapshot only counts are checked, for health. The launch canary, one owner visit, stays in the data and will be reported with and without it.
+**The snapshot.** One results refresh, at the first moment the rule allows (23:00 EST on Sat 28 Nov 2026 plus the measured 6-minute lag): requested at 23:06:19 EST, results as of 23:06:19 EST. Raw data: [docs/results/final-2026-11-28T2306-EST.json](docs/results/final-2026-11-28T2306-EST.json). Readout with both commands: [docs/results/analysis.md](docs/results/analysis.md). Nothing had reached the warehouse for 17 hours (last event 05:38 EST), so the runbook's late-event caveat doesn't apply.
+
+| | `tell` (control) | `feel` |
+|---|---|---|
+| Exposures (gate needs 50) | 3 | 6 |
+| `get_readsharp` (gate needs 5) | 1 (33.3%) | 1 (16.7%) |
+| `result_shared` (guardrail) | 0 | 0 |
+
+These numbers decide nothing, because the gates failed. In the rule's order:
+
+- **The interval.** The true difference in Get ReadSharp rate, `feel` minus `tell`, most likely lies between -63.3 and +32.5 points (95% credible interval, median -14.5). That covers a big loss, no change and a big gain, so nine result views tell us almost nothing about which version is better.
+- **P(`feel` beats `tell`):** 0.2788 (exact, Beta(1,1) prior). Flagsmith returned no inference (`null`) for either arm; its dashboard shows "collecting data" below 50 identities and 5 conversions. So there is no Flagsmith P to compare with.
+- **The guardrail.** No shares in either arm, so `result_shared` is inconclusive. It isn't harmed.
+- **Visitors still needed.** To pass the sample gate alone, 47 more in `tell` and 44 more in `feel`, with 4 more Get ReadSharp clicks in each. After that, the pre-registered planning figure stands: at about 300 per arm, an observed gain of +4.3 points is needed to reach 95%. Expected loss and the script's sample-size search are in [analysis.md](docs/results/analysis.md); from nine views the search has no usable answer.
+- **Limitations.** Nine result views over about 30 hours of a holiday weekend, on promoted traffic. The launch canary (one owner visit: 1 `feel` exposure and 1 `feel` click) stays in Flagsmith's aggregate counts. The decision uses those counts unchanged, as the owner set before the snapshot. With the canary taken out, `feel` is 0 of 5, P is 0.1333 and the branch is the same. The standing limitations are listed [below](#limitations).
+
+## Decision
+
+**Branch 1 of the rule: no decision, keep running** ([docs/DECISION.md](docs/DECISION.md)). Experiment 1512 stays running at 100% rollout, split 50/50. The flag `speed_test_next_step` keeps `tell` as its control value, and the site was not redeployed. Had the rule said ship or keep `tell`, the same flag would have carried it out with no redeploy: in Development, ending the planted-effect experiment with `b` as the winner moved 20 of 20 fresh identities to `b` straight away (see [Validation](#validation), Round 4).
 
 ## Limitations
 
@@ -181,9 +201,9 @@ A first-party proxy is the main gap. Today the browser calls Flagsmith directly,
 - [e2e/](e2e/) and [playwright.config.ts](playwright.config.ts): the privacy and wiring checks.
 - [docs/](docs/): the runbook, the privacy copy approval, validation readouts (`aa/`, `effect/`) and proof files (`proof/`).
 
-## Video (Phase D)
+## Video
 
-Phase D: the link will be added here.
+The link will be added here once the video is uploaded.
 
 ## License
 

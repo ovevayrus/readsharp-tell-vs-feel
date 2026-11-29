@@ -1,0 +1,110 @@
+Refresh requested; waiting for new results.
+**RESULT (Production, experiment 1512 "Tell vs Feel", as of 2026-11-29T04:06:19.171084Z)**
+
+Primary get_readsharp: control 1/3 (33.3%), feel 1/6 (16.7%). Prior Beta(1,1) uniform.
+- Interval (95%): relative lift -39.5% (-91.7% to +318.9%); difference -14.52 points (-63.26 to +32.46)
+- P(feel beats control) = 0.2788 (exact)
+- Guardrail result_shared: control 0/3, feel 0/6: inconclusive (sparse)
+  Note: the guardrail is inconclusive; per EXPERIMENT.md only "harmed" blocks shipping.
+- Expected loss (context only): choose feel 19.105 points, choose control 4.080 points
+- Visitors needed: more than 20,000 per arm (cap hit)
+- Flagsmith: no inference for the primary metric
+
+Gates:
+1. SRM: pass (Flagsmith returned null; chi-square on exposures here p = 0.317)
+2. Sample: FAIL (control has 3 exposures (< 50); feel has 6 exposures (< 50); control has 1 get_readsharp conversions (< 5); feel has 1 get_readsharp conversions (< 5))
+3. Wiring: pass (pass)
+4. Canary: pass (seen)
+
+Branch 1: No decision: Sample: control has 3 exposures (< 50); feel has 6 exposures (< 50); control has 1 get_readsharp conversions (< 5); feel has 1 get_readsharp conversions (< 5). Keep running.
+
+```json
+{
+  "environment": "Production",
+  "experiment_id": 1512,
+  "as_of": "2026-11-29T04:06:19.171084Z",
+  "is_final": false,
+  "canary_subtracted": null,
+  "prior": "Beta(1,1)",
+  "variant_key": "feel",
+  "primary": {
+    "metric": "get_readsharp",
+    "control": {
+      "c": 1,
+      "n": 3
+    },
+    "variant": {
+      "c": 1,
+      "n": 6
+    },
+    "p_variant_beats_control": 0.27879,
+    "relative_lift": {
+      "median": -0.39528,
+      "low": -0.91688,
+      "high": 3.18889
+    },
+    "absolute_diff_points": {
+      "median": -14.519,
+      "low": -63.263,
+      "high": 32.456
+    },
+    "expected_loss_points": {
+      "choose_variant": 19.1054,
+      "choose_control": 4.0802
+    },
+    "p_monte_carlo": 0.27784,
+    "seed": 20261128,
+    "draws": 200000,
+    "flagsmith": null,
+    "p_minus_flagsmith_points": null,
+    "p_minus_flagsmith_basis": "same counts"
+  },
+  "guardrail": {
+    "metric": "result_shared",
+    "control": {
+      "c": 0,
+      "n": 3
+    },
+    "variant": {
+      "c": 0,
+      "n": 6
+    },
+    "verdict": "inconclusive (sparse)",
+    "p_harm": null,
+    "flagsmith": null
+  },
+  "visitors_needed": {
+    "status": "cap_hit",
+    "cap": 20000,
+    "power_at_cap": 0.2775
+  },
+  "exposures": {
+    "control": 3,
+    "variant": 6
+  },
+  "gates": [
+    {
+      "name": "SRM",
+      "pass": true,
+      "detail": "Flagsmith returned null; chi-square on exposures here p = 0.317"
+    },
+    {
+      "name": "Sample",
+      "pass": false,
+      "detail": "control has 3 exposures (< 50); feel has 6 exposures (< 50); control has 1 get_readsharp conversions (< 5); feel has 1 get_readsharp conversions (< 5)"
+    },
+    {
+      "name": "Wiring",
+      "pass": true,
+      "detail": "pass"
+    },
+    {
+      "name": "Canary",
+      "pass": true,
+      "detail": "seen"
+    }
+  ],
+  "branch": 1,
+  "decision": "No decision: Sample: control has 3 exposures (< 50); feel has 6 exposures (< 50); control has 1 get_readsharp conversions (< 5); feel has 1 get_readsharp conversions (< 5). Keep running."
+}
+```

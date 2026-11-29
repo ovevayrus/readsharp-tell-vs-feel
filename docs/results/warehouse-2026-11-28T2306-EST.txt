@@ -1,0 +1,2 @@
+Read in the snapshot run immediately before the one refresh (refresh_requested_at 2026-11-29T04:06:19.093965Z in final-2026-11-28T2306-EST.json), via the Flagsmith CLI: warehouse-connections/
+{"last_event_received_at":"2026-11-28T10:38:45.970000+00:00","status":"connected","total_events_received":15}

@@ -11,7 +11,7 @@ The story: what Flagsmith did for a small paid app, the real reach of your post,
 | Fill-in | Where it comes from | When |
 |---|---|---|
 | [impressions], [clicks] | LinkedIn's analytics for your wave 1 post (and wave 2, if you can count it). Real numbers only, no rounding up. If you don't have one, drop that clause. | Now |
-| [N] | docs/results/analysis.md after the final snapshot: tell exposures plus feel exposures, minus 1 for your own canary visit. | After the snapshot |
+| [N] | docs/results/analysis.md after the final snapshot: tell exposures plus feel exposures, minus 1 for your own canary visit. **Final: 9 result views (tell 3, feel 6), one of them your own launch check**, so the line below says nine and names the check (snapshot as of Sat 28 Nov 23:06:19 EST). | Filled |
 
 - **Record now:** everything except the one live-test line in 1:30-2:10.
 - **Record after the final snapshot:** the live-test line. The final snapshot is the first results refresh at or after Sat 28 Nov 23:06 EST (Phase D). The submission target is Sun 08:00 EST.
@@ -37,7 +37,7 @@ Shot: readsharp.app, then scroll to the line that says there is no free trial.
 
 Shot: your LinkedIn post, then its analytics (impressions and clicks visible).
 
-> I shared the test on LinkedIn. [impressions] people saw the post, and [clicks] clicked through to the test. Flagsmith split every eligible visitor who reached a result fifty-fifty.
+> I shared the test on LinkedIn. The post got [impressions] impressions, and [clicks] clicks through to the test. Flagsmith split every eligible visitor who reached a result fifty-fifty.
 
 ### 0:35-0:52 EXPERIMENT.md and its GitHub timestamp
 
@@ -65,9 +65,9 @@ Shot: docs/aa/analysis.md and docs/effect/analysis.md side by side, then the Fla
 
 Live-test line (record after the final snapshot). Shot: the counts line in docs/results/analysis.md. Don't show the Production P or interval on screen: the live test hasn't met the rule's gates, so they aren't a result.
 
-> On the live site, [N] eligible visitors have reached their result so far, and the experiment keeps running until the rule can decide.
+> On the live site, only nine test results have reached Flagsmith so far, and one of those was my own launch check. The rule needs fifty per arm before it decides, so there's no decision yet, and the experiment keeps running.
 
-If every gate passes at the final snapshot (very unlikely at current traffic), replace the live-test line with the rule's actual branch from analysis.md, and read only what it says.
+The final snapshot (Sat 28 Nov 23:06 EST) failed the sample gate, so this line stands as written.
 
 ### 2:10-2:35 The rule applied: shipping with the flag
 
@@ -82,6 +82,18 @@ Shot: the GitHub repo root, README top, then the `scripts` folder.
 > For a paid app with no free trial, Flagsmith gave me the split, the tracking, the results and the rollout in one place. The repo is a kit anyone can reuse: setup script, analysis script and the pre-registration. Next is a first-party proxy, so Flagsmith no longer sees visitors' IP addresses.
 
 ---
+
+## Final segment shot list (Phase D, after the snapshot)
+
+The final snapshot gave branch 1 of the rule: no decision, keep running (sample gate failed: tell 3 exposures and 1 click, feel 6 and 1; each arm needs 50 and 5). So the last part of the video stays as scripted above. Nothing new needs filming in Production.
+
+| Time | On screen | What to click | Line |
+|---|---|---|---|
+| inside 1:30-2:10, after the simulated readout | docs/results/analysis.md on GitHub (or in the editor), scrolled to the Run 1 counts line "control 1/3, feel 1/6" and the "Gates" block | Highlight "2. Sample: FAIL" and the branch line. Keep the P and interval lines off screen or out of focus | the live-test line above (nine results, one is the launch check, no decision yet) |
+| optional 2-3 s cut-in, same stretch | docs/DECISION.md, top line "Branch 1 of the registered rule: no decision" | Scroll to the gate table (3/1 and 6/1 against 50/5) | no new words; the line above covers it |
+| 2:10-2:35 (Round 4) | docs/effect/rollout.md, then Flagsmith Development experiment 1514 completed with `b` | Show the before (9 a / 11 b) and after (20 of 20 b) lines, then the completed status and rollout decision | the 2:10-2:35 lines as scripted |
+
+Do not show the Production results page, its P or its interval as a result: the gates failed, so they aren't one. The dashboard screenshot for the submission form (field 9, image 1) is separate from the video.
 
 ## Shot list
 

@@ -1,0 +1,2 @@
+checked_at_utc=2026-11-29T04:08:58Z (Sat 28 Nov 23:08:58 EST), read-only GET experiments/1512/ via the Flagsmith CLI
+{"created_at":"2026-11-27T22:12:00.842861Z","rollout":100,"split":[{"multivariate_feature_option":37718,"percentage_allocation":50}],"started_at":"2026-11-27T22:12:27.260647Z","status":"running"}

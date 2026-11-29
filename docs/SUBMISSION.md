@@ -1,6 +1,6 @@
 # Submission map: Toggle Wars (WeMakeDevs x Flagsmith)
 
-The field list below is the real form at https://www.wemakedevs.org/hackathons/flagsmith/submit, pasted by the owner on Fri 27 Nov 2026 (about 23:30 EST). Every field has a source or an owner. The draft answers further down were written by Claude (Codex was out of usage); the owner edits them into their own voice and fills the Phase D brackets.
+The field list below is the real form at https://www.wemakedevs.org/hackathons/flagsmith/submit, pasted by the owner on Fri 27 Nov 2026 (about 23:30 EST). Every field has a source or an owner. The draft answers further down were written by Claude (Codex was out of usage); the owner edits them into their own voice. Phase D filled the results (Sun 29 Nov, after the 23:06 EST snapshot).
 
 Deadline: Sun 29 Nov 2026, 09:30 EST (8:00 PM IST). Our target: Sun 08:00 EST. Submitting is gate G7: the owner clicks Submit and saves the confirmation. The form can be edited until the deadline.
 
@@ -10,13 +10,13 @@ Deadline: Sun 29 Nov 2026, 09:30 EST (8:00 PM IST). Our target: Sun 08:00 EST. S
 |---|---|---|---|---|---|
 | 1 | Project title | yes | README.md title | owner confirms | yes |
 | 2 | Which tracks are you entering? | yes | Track 1, Test Something Real, only. The form allows several, but the hackathon rules (plan section 1, checked 2026-11-26) say one track per team. | owner | yes |
-| 3 | Demo video (under 3 minutes, YouTube or Loom, public or unlisted; "Show the problem, what you built, and how Flagsmith fits in") | yes | docs/VIDEO_SCRIPT.md, recorded on the Development preview. Must be under 3:00 and open logged out. | owner records and uploads | Phase D |
-| 4 | GitHub repository (public, README with setup steps and how you used Flagsmith) | yes | https://github.com/ovevayrus/readsharp-tell-vs-feel (MIT) | owner pushes the final state (gate G6) | yes, Results filled in Phase D |
+| 3 | Demo video (under 3 minutes, YouTube or Loom, public or unlisted; "Show the problem, what you built, and how Flagsmith fits in") | yes | docs/VIDEO_SCRIPT.md, recorded on the Development preview. Must be under 3:00 and open logged out. | owner records and uploads | link pending: the owner uploads, then Claude checks it opens logged out and runs under 3:00 |
+| 4 | GitHub repository (public, README with setup steps and how you used Flagsmith) | yes | https://github.com/ovevayrus/readsharp-tell-vs-feel (MIT) | owner pushes the final state (gate G6) | yes: Results and Decision filled (Phase D); final push at G6 |
 | 5 | Live demo or deployment | no | https://readsharp.app/reading-speed-test (the live page under test) | owner | yes |
 | 6 | What did you build, and what problem does it solve? ("Who would use it, and how does it work?") | yes | Draft A below; README summary, The problem, The hypothesis | owner edits | draft ready |
 | 7 | Which parts of Flagsmith did you use? | yes | Draft B below; README "How Flagsmith is used" | owner edits | draft ready |
-| 8 | [Track 1] Walk us through your experiment (hypothesis, variants, split, metric and events, what the results showed) | optional, answer it | Draft C below; EXPERIMENT.md; results from docs/results/analysis.md | owner edits; Phase D fills results | Phase D |
-| 9 | [Track 1] Experiment results: screenshots of results in Flagsmith (JPG/PNG/WebP/GIF/AVIF, 5 MB each, up to 3) | optional, answer it | 1. Production "Tell vs Feel" (1512) results page at the final snapshot (Phase D, after 23:06 EST Sat). 2. The A/A check (965) page, already taken (results as of 00:20 UTC Sat). 3. The Planted effect check (1514) page, completed with b. | owner takes them | 2 done; 1 and 3 to take |
+| 8 | [Track 1] Walk us through your experiment (hypothesis, variants, split, metric and events, what the results showed) | optional, answer it | Draft C below; EXPERIMENT.md; results from docs/results/analysis.md | owner edits | yes: Draft C results filled from docs/results/analysis.md |
+| 9 | [Track 1] Experiment results: screenshots of results in Flagsmith (JPG/PNG/WebP/GIF/AVIF, 5 MB each, up to 3) | optional, answer it | 1. Production "Tell vs Feel" (1512) results page at the final snapshot (Phase D, after 23:06 EST Sat). 2. The A/A check (965) page, already taken (results as of 00:20 UTC Sat). 3. The Planted effect check (1514) page, completed with b. | owner takes them | 2 done; 1 (Production results page at the snapshot, also asked for in D-01) and 3 to take |
 | 10 | [Track 2] How does your agent work with Flagsmith? | no | not entered | n/a | skip |
 | 11 | [Track 3] How did you build on self-hosted Flagsmith? | no | not entered | n/a | skip |
 | 12 | [Track 4] What does your skill do? | no | not entered | n/a | skip |
@@ -53,7 +53,7 @@ Power, stated up front: at 300 per arm an observed +4.3 points is needed to reac
 
 Validation (Development, scripted, never results): an A/A run gave 45/500 against 52/500, P 0.23, interval −5.1 to +2.3 points, so keep running. A planted +5-point run gave 78/502 against 43/498, P 0.9996, interval +2.9 to +10.9 points, so ship, and ending that experiment rolled the winner out with no redeploy.
 
-Results (Phase D): [interval first, then P, guardrail, validity gates, the branch of the rule that fired, and the visitors still needed per arm, from docs/results/analysis.md].
+Results: the rule could not decide yet. At the registered final snapshot (Sat 28 Nov 23:06 EST), only 3 views in `tell` and 6 in `feel` had reached a result, with 1 Get ReadSharp click in each (feel's one view and click are my own launch check; without it feel is 0 of 5). The rule's sample gate needs 50 exposures and 5 clicks per arm, so it stops at step 1: no decision, keep running, and nothing in Flagsmith or on the site was changed. For the record only, since the gates failed: the 95% interval for the difference runs from -63.3 to +32.5 points, which covers a big loss and a big gain; P(feel beats tell) is 0.28 (Flagsmith returns no probability below 50 identities and 5 conversions per arm); there were no shares in either arm, so the guardrail is inconclusive, not harmed; and the sample gate alone needs 47 more visitors in `tell` and 44 more in `feel`. Traffic was thin: about 30 hours over a holiday weekend. The planted-effect run in Development shows what the same pipeline does when an effect is real: P 0.9996, ship, and ending the experiment rolled the winner out with no redeploy. Full readout: docs/results/analysis.md and docs/DECISION.md in the repo.
 
 ## Draft D: What did you like about Flagsmith, and what would you improve?
 
@@ -71,3 +71,46 @@ Would improve:
 - Results are aggregate only, so a single launch check (our canary) can't be looked up by identity.
 - The CLI prints the request path, which holds the environment key, when a call fails (for example a 429 on an early refresh).
 - No stated retention period for transient identities and experiment events.
+
+## Final check (Phase D, Sat 28 Nov 2026, from 23:06 EST)
+
+Plan section 8, item by item, with the evidence. Re-run the starred checks right before G7 if anything changes.
+
+| Item | Status | Evidence |
+|---|---|---|
+| Public repo, MIT | done | `gh repo view ovevayrus/readsharp-tell-vs-feel`: visibility PUBLIC, license MIT |
+| Clean secret scan* | done | Count-only scan of every tracked and untracked non-ignored file (98 files, 8 key values from the environment plus 6 key patterns): 0 matches at 23:09 EST. Re-run on the final push diff at G6 |
+| README: problem and hypothesis | done | README "The problem", "The hypothesis" |
+| README: how Flagsmith is used (flag, exposure snippet, events, metrics, results, rollout, CLI setup script) | done | README "How Flagsmith is used": `getExperimentFlag` snippet, Metrics, Results, Setup as code (`scripts/setup-flagsmith.mjs`) |
+| README: setup on a clean clone | done | Phase C fresh clone of HEAD: `npm ci` 0, `npm test` 193/193, analysis and demo ran (.omc/progress.txt, C-05) |
+| README: validation (A/A, planted effect, identity proof) | done | README "Validation"; docs/aa/, docs/effect/, docs/proof/ |
+| README: results with the interval first | done | README "Results": opens with why there is no decision (required for a failed gate), then the interval, P, guardrail, expected loss, visitors needed, limitations |
+| README: the decision under the rule | done | README "Decision"; docs/DECISION.md |
+| README: limitations | done | README "Limitations" and the snapshot limitations under Results |
+| README: the video link | **open** | waits for the owner's upload (D-06) |
+| EXPERIMENT.md REGISTERED push predates the Production experiment | done | commit `cd7ede6`, pushed 22:08:43Z on 27 Nov; experiment 1512 `created_at` 22:12:00.842861Z (docs/results/experiment-status-2026-11-28T2308-EST.txt) |
+| Validity gates reported honestly; README opens results with why | done | README top and "Results"; docs/results/analysis.md Gates block (Sample: FAIL) |
+| Data: final-*.json holds the raw data | done | docs/results/final-2026-11-28T2306-EST.json (experiment details, exposures time series, all three metrics per arm; as_of 04:06:19Z) |
+| Data: analysis.md agrees with Flagsmith's P within 2 points, or explains | done (explained) | Flagsmith's inference is `null` for every metric (below its 50-identity, 5-conversion threshold), so there is no Flagsmith P; stated in docs/results/analysis.md. Validation runs agreed within 1.8 and 0.6 points |
+| Data: guardrail, expected loss, visitors needed stated | done | docs/results/analysis.md "Reading it" |
+| DECISION.md follows the rule literally | done | docs/DECISION.md: branch 1 only, with the gate counts |
+| Any flag change shown live, no redeploy | n/a (no change) | Branch 1 changes nothing. Experiment 1512 read back at 23:08:58 EST: running, rollout 100, split 50 (docs/results/experiment-status-2026-11-28T2308-EST.txt) |
+| Video: 2:30-3:00, product in 10 s, one identifier, noise vs planted effect, 30 s on the interval, opens logged out | **open** | script ready (docs/VIDEO_SCRIPT.md, final segment added); owner records and uploads; Claude checks the link logged out |
+| Admin: every member registered | owner confirms | Claude cannot see the registration list; the owner confirms every team member is registered |
+| Admin: Flagsmith starred | done | `gh api user/starred/Flagsmith/flagsmith` returned HTTP 204 for the signed-in GitHub account |
+| Admin: submitted by Sun 08:00 EST, confirmation saved | **open** | G7: the owner clicks Submit; save the confirmation to docs/submission-confirmation.png (or .txt) |
+
+### Final form values
+
+| # | Field | Final value |
+|---|---|---|
+| 1 | Project title | Tell vs Feel: a Flagsmith A/B test on a reading speed test |
+| 2 | Tracks | Track 1: Test Something Real |
+| 3 | Demo video | [owner's YouTube or Loom link, under 3:00, public or unlisted] |
+| 4 | GitHub repository | https://github.com/ovevayrus/readsharp-tell-vs-feel |
+| 5 | Live demo | https://readsharp.app/reading-speed-test |
+| 6 | What did you build | Draft A above |
+| 7 | Which parts of Flagsmith | Draft B above |
+| 8 | Walk us through your experiment | Draft C above, results included |
+| 9 | Screenshots (up to 3) | 1. Production Tell vs Feel (1512) results page at the snapshot (owner takes it; save to docs/results/). 2. A/A check (965), taken. 3. Planted effect check (1514), completed with b |
+| 14 | Liked / would improve | Draft D above |

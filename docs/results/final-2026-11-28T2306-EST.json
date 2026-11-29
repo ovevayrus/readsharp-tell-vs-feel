@@ -1,0 +1,169 @@
+{
+  "source": "Flagsmith Admin API, environments/<key>/experiments/1512/results/",
+  "environment": {
+    "id": 121322,
+    "name": "Production"
+  },
+  "experiment": {
+    "id": 1512,
+    "name": "Tell vs Feel",
+    "flag": "speed_test_next_step",
+    "status": "running",
+    "started_at": "2026-11-27T22:12:27.260647Z",
+    "control_value": "tell",
+    "variants": [
+      {
+        "id": 37718,
+        "key": "feel",
+        "value": "feel"
+      }
+    ],
+    "metrics": [
+      {
+        "metric": 1571,
+        "metric_name": "get_readsharp",
+        "expected_direction": "increase",
+        "aggregation": "occurrence"
+      },
+      {
+        "metric": 1572,
+        "metric_name": "result_shared",
+        "expected_direction": "not_decrease",
+        "aggregation": "occurrence"
+      },
+      {
+        "metric": 1573,
+        "metric_name": "installer_download",
+        "expected_direction": "increase",
+        "aggregation": "occurrence"
+      }
+    ]
+  },
+  "fetched_at": "2026-11-29T04:06:22.413Z",
+  "results": {
+    "as_of": "2026-11-29T04:06:19.171084Z",
+    "last_error_at": null,
+    "refresh_requested_at": "2026-11-29T04:06:19.093965Z",
+    "payload": {
+      "metrics": [
+        {
+          "variants": {
+            "feel": {
+              "n": 6,
+              "sum": 1,
+              "sum_squares": 1
+            },
+            "control": {
+              "n": 3,
+              "sum": 1,
+              "sum_squares": 1
+            }
+          },
+          "inference": {
+            "feel": null
+          },
+          "metric_id": 1571,
+          "conversions_timeseries": {
+            "points": [
+              {
+                "bucket": "2026-11-27T22:00:00+00:00",
+                "converted_identities": {
+                  "feel": 1
+                }
+              },
+              {
+                "bucket": "2026-11-28T04:00:00+00:00",
+                "converted_identities": {
+                  "control": 1
+                }
+              }
+            ],
+            "granularity": "hour"
+          }
+        },
+        {
+          "variants": {
+            "feel": {
+              "n": 6,
+              "sum": 0,
+              "sum_squares": 0
+            },
+            "control": {
+              "n": 3,
+              "sum": 0,
+              "sum_squares": 0
+            }
+          },
+          "inference": {
+            "feel": null
+          },
+          "metric_id": 1572,
+          "conversions_timeseries": {
+            "points": [],
+            "granularity": "hour"
+          }
+        },
+        {
+          "variants": {
+            "feel": {
+              "n": 6,
+              "sum": 0,
+              "sum_squares": 0
+            },
+            "control": {
+              "n": 3,
+              "sum": 0,
+              "sum_squares": 0
+            }
+          },
+          "inference": {
+            "feel": null
+          },
+          "metric_id": 1573,
+          "conversions_timeseries": {
+            "points": [],
+            "granularity": "hour"
+          }
+        }
+      ],
+      "srm_p_value": null,
+      "exposures_timeseries": {
+        "points": [
+          {
+            "bucket": "2026-11-27T22:00:00+00:00",
+            "new_identities": {
+              "feel": 1
+            }
+          },
+          {
+            "bucket": "2026-11-28T02:00:00+00:00",
+            "new_identities": {
+              "feel": 2
+            }
+          },
+          {
+            "bucket": "2026-11-28T04:00:00+00:00",
+            "new_identities": {
+              "feel": 1,
+              "control": 3
+            }
+          },
+          {
+            "bucket": "2026-11-28T05:00:00+00:00",
+            "new_identities": {
+              "feel": 1
+            }
+          },
+          {
+            "bucket": "2026-11-28T10:00:00+00:00",
+            "new_identities": {
+              "feel": 1
+            }
+          }
+        ],
+        "granularity": "hour"
+      }
+    },
+    "is_final": false
+  }
+}
