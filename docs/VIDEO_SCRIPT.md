@@ -47,6 +47,35 @@ Pauses and what they are for: 2 s after "right here" so the LinkedIn numbers can
 
 ---
 
+## Final cut (Sun 29 Nov 2026, 01:00 EST)
+
+Made from the owner's narration (recorded 00:01 EST, read from "Read-aloud with pauses" above). Claude captured the screen and edited it. Pauses longer than 0.62 s were shortened and the narration was levelled to -16 LUFS; no words were cut or reordered. Length 2:53.8, 1920x1080, 30 fps, H.264 and AAC.
+
+What is on screen, in order:
+
+| Time | Shot |
+|---|---|
+| 0:00 | Both arms side by side on the Development preview, after a real run of the test (308 words in about a minute, 3 of 3 right). Feel replays its reader |
+| 0:10 | readsharp.app, "No free trial" highlighted |
+| 0:20 | LinkedIn post analytics (the owner's post, numbers as live on 29 Nov) |
+| 0:25 | Flagsmith, Production, Tell vs Feel: 100% rollout, 50/50 |
+| 0:30 | EXPERIMENT.md on GitHub: REGISTERED, hypothesis, primary metric, guardrail, decision rule |
+| 0:41 | Flagsmith: the flags, the metrics, the Production exposures table, then the flag's control `tell` and variant `feel` |
+| 0:57 | web/experiment.js: `getExperimentFlag` and the flush |
+| 1:03 | The Development preview with a panel of the requests it sent to Flagsmith, captured live: the same identifier on `$flag_exposure` and on `get_readsharp` |
+| 1:12 | Global Privacy Control on: a whole run, 0 requests, nothing stored |
+| 1:22 | Flagsmith, Production, as of 04:06 UTC (the final snapshot): 9 enrolled, still collecting data; then docs/DECISION.md (branch 1) |
+| 1:36 | Flagsmith, Development: the two validation experiments |
+| 1:42 | A chart of the two simulated runs' intervals (-5.1 to +2.3, then +2.9 to +10.9; P 99.96%), labelled simulated throughout |
+| 2:17 | Flagsmith, experiment 1514 completed with b; then what the SDK served to 20 fresh identities before (9 a, 11 b) and after (20 b) |
+| 2:34 | "The flag is both the experiment and the rollout." |
+| 2:38 | The repo: README "How Flagsmith is used", then the file list |
+| 2:51 | End card with the repo and the live page |
+
+The Production results page appears only as Flagsmith showed it: no win probability or interval, because there was not enough data. Nothing in Flagsmith or on LinkedIn was changed to make the video.
+
+---
+
 ## Script, row by row
 
 ### 0:00-0:10 Test result, both arms side by side

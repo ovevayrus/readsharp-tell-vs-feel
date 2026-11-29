@@ -10,13 +10,13 @@ Deadline: Sun 29 Nov 2026, 09:30 EST (8:00 PM IST). Our target: Sun 08:00 EST. S
 |---|---|---|---|---|---|
 | 1 | Project title | yes | README.md title | owner confirms | yes |
 | 2 | Which tracks are you entering? | yes | Track 1, Test Something Real, only. The form allows several, but the hackathon rules (plan section 1, checked 2026-11-26) say one track per team. | owner | yes |
-| 3 | Demo video (under 3 minutes, YouTube or Loom, public or unlisted; "Show the problem, what you built, and how Flagsmith fits in") | yes | docs/VIDEO_SCRIPT.md, recorded on the Development preview. Must be under 3:00 and open logged out. | owner records and uploads | link pending: the owner uploads, then Claude checks it opens logged out and runs under 3:00 |
+| 3 | Demo video (under 3 minutes, YouTube or Loom, public or unlisted; "Show the problem, what you built, and how Flagsmith fits in") | yes | docs/VIDEO_SCRIPT.md. The owner recorded the narration; Claude captured the screen and edited the cut (2:53.8, 1080p, file `ReadSharp-Tell-vs-Feel-demo.mp4` in the owner's OneDrive Videos folder, made Sun 29 Nov 01:00 EST). See "Final cut" in docs/VIDEO_SCRIPT.md for what is on screen. | owner uploads (YouTube unlisted or Loom) | video made; link pending: the owner uploads, then Claude checks it opens logged out |
 | 4 | GitHub repository (public, README with setup steps and how you used Flagsmith) | yes | https://github.com/ovevayrus/readsharp-tell-vs-feel (MIT) | owner pushes the final state (gate G6) | yes: Results and Decision filled (Phase D); final push at G6 |
 | 5 | Live demo or deployment | no | https://readsharp.app/reading-speed-test (the live page under test) | owner | yes |
 | 6 | What did you build, and what problem does it solve? ("Who would use it, and how does it work?") | yes | Draft A below; README summary, The problem, The hypothesis | owner edits | draft ready |
 | 7 | Which parts of Flagsmith did you use? | yes | Draft B below; README "How Flagsmith is used" | owner edits | draft ready |
 | 8 | [Track 1] Walk us through your experiment (hypothesis, variants, split, metric and events, what the results showed) | optional, answer it | Draft C below; EXPERIMENT.md; results from docs/results/analysis.md | owner edits | yes: Draft C results filled from docs/results/analysis.md |
-| 9 | [Track 1] Experiment results: screenshots of results in Flagsmith (JPG/PNG/WebP/GIF/AVIF, 5 MB each, up to 3) | optional, answer it | 1. Production "Tell vs Feel" (1512) results page at the final snapshot (Phase D, after 23:06 EST Sat). 2. The A/A check (965) page, already taken (results as of 00:20 UTC Sat). 3. The Planted effect check (1514) page, completed with b. | owner takes them | 2 done; 1 (Production results page at the snapshot, also asked for in D-01) and 3 to take |
+| 9 | [Track 1] Experiment results: screenshots of results in Flagsmith (JPG/PNG/WebP/GIF/AVIF, 5 MB each, up to 3) | optional, answer it | 1. Production "Tell vs Feel" (1512) results page at the final snapshot (Phase D, after 23:06 EST Sat). 2. The A/A check (965) page, already taken (results as of 00:20 UTC Sat). 3. The Planted effect check (1514) page, completed with b. | saved by Claude, read-only, Sun 29 Nov 00:45 EST | ready: 1. docs/results/flagsmith-1512-results-as-of-2026-11-29T0406Z.png (shows "As of 29 Nov 2026, 04:06 UTC", the final snapshot; 9 enrolled, still collecting data, no P or interval). 2. docs/aa/flagsmith-965-aa-check.png. 3. docs/effect/flagsmith-1514-completed.png. Each is a PNG under 200 KB |
 | 10 | [Track 2] How does your agent work with Flagsmith? | no | not entered | n/a | skip |
 | 11 | [Track 3] How did you build on self-hosted Flagsmith? | no | not entered | n/a | skip |
 | 12 | [Track 4] What does your skill do? | no | not entered | n/a | skip |
@@ -95,7 +95,7 @@ Plan section 8, item by item, with the evidence. Re-run the starred checks right
 | Data: guardrail, expected loss, visitors needed stated | done | docs/results/analysis.md "Reading it" |
 | DECISION.md follows the rule literally | done | docs/DECISION.md: branch 1 only, with the gate counts |
 | Any flag change shown live, no redeploy | n/a (no change) | Branch 1 changes nothing. Experiment 1512 read back at 23:08:58 EST: running, rollout 100, split 50 (docs/results/experiment-status-2026-11-28T2308-EST.txt) |
-| Video: 2:30-3:00, product in 10 s, one identifier, noise vs planted effect, 30 s on the interval, opens logged out | **open** | script ready (docs/VIDEO_SCRIPT.md, final segment added); owner records and uploads; Claude checks the link logged out |
+| Video: 2:30-3:00, product in 10 s, one identifier, noise vs planted effect, 30 s on the interval, opens logged out | **upload open** | Made: 2:53.8 (ffprobe), the product on screen from 0:00, one identifier on the exposure and the click (1:03-1:11), noise vs planted effect with the interval explained (1:42-2:17, 35 s). Opens-logged-out check waits for the owner's upload |
 | Admin: every member registered | owner confirms | Claude cannot see the registration list; the owner confirms every team member is registered |
 | Admin: Flagsmith starred | done | `gh api user/starred/Flagsmith/flagsmith` returned HTTP 204 for the signed-in GitHub account |
 | Admin: submitted by Sun 08:00 EST, confirmation saved | **open** | G7: the owner clicks Submit; save the confirmation to docs/submission-confirmation.png (or .txt) |
@@ -112,5 +112,5 @@ Plan section 8, item by item, with the evidence. Re-run the starred checks right
 | 6 | What did you build | Draft A above |
 | 7 | Which parts of Flagsmith | Draft B above |
 | 8 | Walk us through your experiment | Draft C above, results included |
-| 9 | Screenshots (up to 3) | 1. Production Tell vs Feel (1512) results page at the snapshot (owner takes it; save to docs/results/). 2. A/A check (965), taken. 3. Planted effect check (1514), completed with b |
+| 9 | Screenshots (up to 3) | 1. docs/results/flagsmith-1512-results-as-of-2026-11-29T0406Z.png 2. docs/aa/flagsmith-965-aa-check.png 3. docs/effect/flagsmith-1514-completed.png |
 | 14 | Liked / would improve | Draft D above |
